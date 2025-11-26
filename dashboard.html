@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.name }}!</p>
+<p>Balance: KES {{ "%.2f"|format(user.balance) }}</p>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <!-- Deposit -->
+    <div class="dashboard-card">
+        <h3>Deposit</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="deposit">
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required><br>
+            <button type="submit">Deposit</button>
+        </form>
+    </div>
+
+    <!-- Withdraw -->
+    <div class="dashboard-card">
+        <h3>Withdraw</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="withdraw">
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required><br>
+            <button type="submit">Withdraw</button>
+        </form>
+    </div>
+
+    <!-- Send Money -->
+    <div class="dashboard-card">
+        <h3>Send Money</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="send">
+            <input type="email" name="recipient_email" placeholder="Recipient Email" required><br>
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required><br>
+            <button type="submit">Send Money</button>
+        </form>
+    </div>
+</div>
+
+<h3>Transaction History</h3>
+<table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse: collapse;">
+    <tr style="background-color:#004080; color:white;">
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.type }}</td>
+        <td>{{ "%.2f"|format(t.amount) }}</td>
+        <td>{{ t.date.strftime("%Y-%m-%d %H:%M") }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="{{ url_for('loan') }}">Apply for a Loan</a></p>
+{% endblock %}
